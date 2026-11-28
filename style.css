@@ -1,0 +1,641 @@
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #10051c;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --purple: #8b35ff;
+    --pink: #ff168b;
+    --blue: #00d9ff;
+    --gold: #ffcf40;
+}
+
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    width: 100%;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-family: 'Orbitron';
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.logo span,
+footer span {
+    color: var(--pink);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--pink);
+}
+
+.contact-link {
+    border: 2px solid var(--pink);
+    padding: 12px 24px;
+    transform: skew(-8deg);
+}
+
+.contact-link:hover {
+    background: var(--pink);
+    box-shadow: 0 0 25px var(--pink);
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 9% 60px;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #18052d,
+        #38106c,
+        #13051e,
+        #090415
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+}
+
+.hero::before {
+    content: "JOJO";
+    position: absolute;
+    font-family: 'Orbitron';
+    font-size: 32vw;
+    font-weight: 900;
+    color: #ffffff08;
+    right: 0;
+    top: 15%;
+    transform: rotate(-12deg);
+}
+
+.hero-content {
+    z-index: 3;
+    max-width: 650px;
+    animation: entrance 1.2s ease;
+}
+
+.tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron';
+    font-weight: 900;
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    transform: skew(-4deg);
+}
+
+.hero h1 span {
+    color: var(--pink);
+    text-shadow:
+        4px 4px 0 var(--purple),
+        0 0 35px #ff168b88;
+}
+
+.hero-content > p {
+    max-width: 450px;
+    line-height: 1.9;
+    color: #d6c8e9;
+    margin: 30px 0;
+}
+
+.discover-btn {
+    display: inline-block;
+    background: linear-gradient(90deg,
+        var(--purple), var(--pink));
+    color: white;
+    text-decoration: none;
+    padding: 18px 30px;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transform: skew(-8deg);
+    transition: .3s;
+}
+
+.discover-btn:hover {
+    transform: skew(-8deg) scale(1.08);
+    box-shadow: 0 0 35px var(--pink);
+}
+
+.hero-character {
+    position: absolute;
+    right: 5%;
+    bottom: -5%;
+    width: 47%;
+    height: 95%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2;
+    animation: characterFloat 5s ease-in-out infinite;
+}
+
+.hero-character img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 0 35px #8b35ff77);
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 70px;
+    margin-top: 70px;
+    color: var(--gold);
+    font-family: 'Orbitron';
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.side-text {
+    position: absolute;
+    right: 2%;
+    top: 35%;
+    writing-mode: vertical-rl;
+    font-family: 'Orbitron';
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 8px;
+    opacity: .8;
+}
+
+
+/* STORY */
+
+.story {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 120px 10%;
+    background:
+        radial-gradient(circle at 15% 50%,
+        #491276, transparent 40%),
+        #10051c;
+}
+
+.story-image {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.story-image img {
+    width: 100%;
+    max-width: 400px;
+    max-height: 500px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px #ff168b77);
+    transition: .5s;
+}
+
+.story-image img:hover {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.story-content {
+    flex: 1;
+}
+
+.story-content h2,
+.characters h2,
+.contact h2 {
+    font-family: 'Orbitron';
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.story-content h2 span,
+.characters h2 span,
+.contact h2 span {
+    color: var(--pink);
+}
+
+.story-content > p {
+    color: #c5b8d4;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.story-quote {
+    margin-top: 35px;
+    padding: 20px;
+    border-left: 4px solid var(--gold);
+    background: #ffffff09;
+    color: var(--gold);
+    font-style: italic;
+}
+
+
+/* CHARACTERS */
+
+.characters {
+    padding: 110px 8%;
+    text-align: center;
+    background:
+        linear-gradient(135deg,
+        #1d0733, #090414);
+}
+
+.section-description {
+    color: #b9a8c9;
+    margin-top: -10px;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 65px;
+}
+
+.character-card {
+    position: relative;
+    height: 440px;
+    overflow: hidden;
+    background: linear-gradient(145deg,
+        #6420a0, #160722);
+    border: 2px solid #ffffff22;
+    clip-path: polygon(0 0, 100% 0, 100% 92%,
+        90% 100%, 0 100%);
+    transition: .4s;
+}
+
+.character-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 40%,
+        #08020fee 100%
+    );
+    pointer-events: none;
+}
+
+.character-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    padding-top: 35px;
+    transition: .5s;
+}
+
+.character-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    border-color: var(--pink);
+    box-shadow: 0 0 35px #ff168b66;
+}
+
+.character-card:hover img {
+    transform: scale(1.12);
+}
+
+.number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3;
+    font-family: 'Orbitron';
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.character-info {
+    position: absolute;
+    bottom: 25px;
+    left: 10px;
+    right: 10px;
+    z-index: 4;
+}
+
+.character-info h3 {
+    font-family: 'Orbitron';
+    font-size: 14px;
+    text-shadow: 0 2px 10px black;
+}
+
+.character-info p {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.jotaro {
+    background: linear-gradient(150deg,
+        #28384e, #090c19);
+}
+
+.dio {
+    background: linear-gradient(150deg,
+        #a36b19, #291000);
+}
+
+.giorno {
+    background: linear-gradient(150deg,
+        #8e398c, #240a35);
+}
+
+.jolyne {
+    background: linear-gradient(150deg,
+        #176c56, #071c1b);
+}
+
+
+/* JOJO IMPACT */
+
+.impact {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #6d12b9,
+        #e00078,
+        #3520b9
+    );
+    background-size: 200% 200%;
+    animation: backgroundMove 7s infinite;
+}
+
+.impact h2 {
+    font-size: clamp(45px, 9vw, 100px);
+    font-family: 'Orbitron';
+    animation: shake 2s infinite;
+}
+
+.impact p {
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-top: 15px;
+}
+
+.impact h3 {
+    font-family: 'Orbitron';
+    margin-top: 20px;
+    font-size: clamp(16px, 3vw, 27px);
+}
+
+
+/* CONTACT */
+
+.contact {
+    padding: 120px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle,
+        #40136b, #10051c 70%);
+}
+
+.contact p {
+    color: #c6b7d4;
+    margin-bottom: 35px;
+}
+
+.contact-btn {
+    border: 2px solid var(--pink);
+    background: transparent;
+    color: white;
+    padding: 18px 45px;
+    font-family: 'Orbitron';
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-btn:hover {
+    background: var(--pink);
+    box-shadow: 0 0 35px var(--pink);
+    transform: scale(1.1);
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #07020d;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Orbitron';
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+footer small {
+    color: #80748c;
+    font-size: 11px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes backgroundMove {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+
+    75% {
+        transform: translateX(3px) rotate(1deg);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .hero-character {
+        opacity: .35;
+        width: 65%;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 5;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 20px 5%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav ul a {
+        font-size: 9px;
+    }
+
+    .contact-link {
+        display: none;
+    }
+
+    .hero {
+        min-height: 850px;
+        padding: 130px 7% 60px;
+        align-items: flex-start;
+    }
+
+    .hero-character {
+        width: 90%;
+        height: 55%;
+        right: -10%;
+        bottom: 0;
+        opacity: .55;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-bottom {
+        gap: 30px;
+    }
+
+    .side-text {
+        display: none;
+    }
+
+    .story {
+        flex-direction: column;
+        padding: 80px 7%;
+    }
+
+    .story-image img {
+        max-height: 350px;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .character-card {
+        height: 320px;
+    }
+
+    .character-info h3 {
+        font-size: 10px;
+    }
+
+    .character-info p {
+        font-size: 8px;
+    }
+
+    .characters {
+        padding: 80px 5%;
+    }
+}
